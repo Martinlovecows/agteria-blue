@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agteria — Blue Direction</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10vw;
+  }
+  .wordmark {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 80px;
+  }
+  h1 {
+    font-size: clamp(52px, 7vw, 92px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    max-width: 900px;
+  }
+  h2 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    max-width: 760px;
+  }
+  .sub {
+    font-family: 'Newsreader', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-top: 32px;
+  }
+  .number {
+    font-size: clamp(120px, 18vw, 240px);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  .number .y { color: #F5F0D0; }
+  .unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(12px, 1.5vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 24px;
+    opacity: 0.3;
+  }
+  .proof-row {
+    display: flex;
+    max-width: 900px;
+    margin-top: 80px;
+  }
+  .proof-cell {
+    flex: 1;
+    padding: 48px 0;
+    padding-left: 32px;
+  }
+  .proof-cell:first-child { padding-left: 0; }
+  .proof-num {
+    font-size: clamp(40px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .proof-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+    opacity: 0.25;
+  }
+  .steps {
+    display: flex;
+    gap: 64px;
+    margin-top: 72px;
+    max-width: 800px;
+  }
+  .step { flex: 1; }
+  .step .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .step p {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    line-height: 1.6;
+    opacity: 0.55;
+  }
+
+  /* ═══════ TITLE CARDS ═══════ */
+  .title-card {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10vw;
+    background: #0E0E0C;
+    color: #fff;
+  }
+  .title-card h2 {
+    font-size: clamp(36px, 4.5vw, 60px);
+    max-width: 700px;
+  }
+  .title-card .desc {
+    font-family: 'Newsreader', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #fff;
+    opacity: 0.4;
+    max-width: 520px;
+    margin-top: 28px;
+  }
+  .title-card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.25;
+    margin-bottom: 48px;
+  }
+
+  /* ═══════ VERDICT CARDS ═══════ */
+  .verdict {
+    padding: 80px 10vw;
+    background: #FAFAF6;
+    border-top: 1px solid #0E0E0C08;
+  }
+  .verdict h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0E0E0C;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 700px;
+  }
+  .verdict-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0E0E0C;
+    opacity: 0.35;
+    margin-bottom: 16px;
+  }
+  .verdict-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .verdict-col li {
+    font-family: 'Newsreader', serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0E0E0C;
+    opacity: 0.6;
+    padding: 5px 0;
+  }
+  .persona {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #0E0E0C10;
+    max-width: 560px;
+  }
+  .persona h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0E0E0C;
+    opacity: 0.35;
+    margin-bottom: 12px;
+  }
+  .persona p {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #0E0E0C;
+    opacity: 0.55;
+    font-style: italic;
+  }
+
+  /* ═══════ PALETTE CARDS ═══════ */
+  .palette-card {
+    padding: 48px 10vw;
+    background: #FAFAF6;
+    border-top: 1px solid #0E0E0C08;
+  }
+  .swatches { display: flex; gap: 12px; }
+  .sw {
+    width: 80px; height: 80px; border-radius: 3px;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 7px;
+  }
+  .sw .nm { font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 500; }
+  .sw .hx { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.6; }
+  .sw.border { border: 1px solid #0E0E0C10; }
+
+  /* ═══════ DEEP OCEAN #0B5394 ═══════ */
+  .ocean .wh { background: #FAFAF6; }
+  .ocean .wh .wordmark { color: #0E0E0C; }
+  .ocean .wh h1 { color: #0B5394; }
+  .ocean .bl { background: #0B5394; color: #FAFAF6; }
+  .ocean .bl .wordmark { color: #FAFAF6; opacity: 0.4; }
+  .ocean .bl h1, .ocean .bl h2 { color: #FAFAF6; }
+  .ocean .bl .sub { color: #FAFAF6; opacity: 0.55; }
+  .ocean .bl .proof-num { color: #FAFAF6; }
+  .ocean .bl .proof-label { color: #FAFAF6; }
+  .ocean .bl .proof-cell + .proof-cell { border-left: 1px solid #ffffff12; }
+  .ocean .bk { background: #0E0E0C; color: #FAFAF6; }
+  .ocean .bk .number { color: #FAFAF6; }
+  .ocean .bk .unit { color: #FAFAF6; }
+
+  /* ═══════ A — SPARK #1A60C4 ═══════ */
+  .spark .wh { background: #FAFAF6; }
+  .spark .wh .wordmark { color: #0E0E0C; }
+  .spark .wh h1 { color: #1A60C4; }
+  .spark .bl { background: #1A60C4; color: #FAFAF6; }
+  .spark .bl .wordmark { color: #FAFAF6; opacity: 0.4; }
+  .spark .bl h1, .spark .bl h2 { color: #FAFAF6; }
+  .spark .bl .sub { color: #FAFAF6; opacity: 0.55; }
+  .spark .bl .proof-num { color: #FAFAF6; }
+  .spark .bl .proof-label { color: #FAFAF6; }
+  .spark .bl .proof-cell + .proof-cell { border-left: 1px solid #ffffff12; }
+  .spark .bk { background: #0E0E0C; color: #FAFAF6; }
+  .spark .bk .number { color: #FAFAF6; }
+  .spark .bk .unit { color: #FAFAF6; }
+  .spark .bk .wordmark { color: #1A60C4; }
+  .spark .bk h2 { color: #FAFAF6; }
+  .spark .bk h2 .accent { color: #5A8DE0; }
+  .spark .bk .step .n { color: #1A60C4; }
+  .spark .bk .step p { color: #FAFAF6; }
+
+  /* ═══════ B — GROUNDED #1B5DBF ═══════ */
+  .grounded .wh { background: #FAFAF6; }
+  .grounded .wh .wordmark { color: #0E0E0C; }
+  .grounded .wh h1 { color: #1B5DBF; }
+  .grounded .bl { background: #1B5DBF; color: #FAFAF6; }
+  .grounded .bl .wordmark { color: #FAFAF6; opacity: 0.4; }
+  .grounded .bl h1, .grounded .bl h2 { color: #FAFAF6; }
+  .grounded .bl .sub { color: #FAFAF6; opacity: 0.55; }
+  .grounded .bl .proof-num { color: #FAFAF6; }
+  .grounded .bl .proof-label { color: #FAFAF6; }
+  .grounded .bl .proof-cell + .proof-cell { border-left: 1px solid #ffffff12; }
+  .grounded .bk { background: #0E0E0C; color: #FAFAF6; }
+  .grounded .bk .number { color: #FAFAF6; }
+  .grounded .bk .unit { color: #FAFAF6; }
+  .grounded .bk .wordmark { color: #1B5DBF; }
+  .grounded .bk h2 { color: #FAFAF6; }
+  .grounded .bk h2 .accent { color: #5488E0; }
+  .grounded .bk .step .n { color: #1B5DBF; }
+  .grounded .bk .step p { color: #FAFAF6; }
+
+  /* ═══════ C — OPEN #1E65CA ═══════ */
+  .open .wh { background: #FAFAF6; }
+  .open .wh .wordmark { color: #0E0E0C; }
+  .open .wh h1 { color: #1E65CA; }
+  .open .bl { background: #1E65CA; color: #FAFAF6; }
+  .open .bl .wordmark { color: #FAFAF6; opacity: 0.4; }
+  .open .bl h1, .open .bl h2 { color: #FAFAF6; }
+  .open .bl .sub { color: #FAFAF6; opacity: 0.55; }
+  .open .bl .proof-num { color: #FAFAF6; }
+  .open .bl .proof-label { color: #FAFAF6; }
+  .open .bl .proof-cell + .proof-cell { border-left: 1px solid #ffffff12; }
+  .open .bk { background: #0E0E0C; color: #FAFAF6; }
+  .open .bk .number { color: #FAFAF6; }
+  .open .bk .unit { color: #FAFAF6; }
+  .open .bk .wordmark { color: #1E65CA; }
+  .open .bk h2 { color: #FAFAF6; }
+  .open .bk h2 .accent { color: #5E92E5; }
+  .open .bk .step .n { color: #1E65CA; }
+  .open .bk .step p { color: #FAFAF6; }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════ -->
+<!-- INTRO                                    -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card">
+  <div class="tag">Agteria brand direction</div>
+  <h2>Finding the blue.</h2>
+  <div class="desc">Starting from Maia's Deep Ocean, then three directions that add energy. Same claim, same layout. Only the color changes. Scroll to feel each one.</div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- DEEP OCEAN — the starting point          -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Starting point</div>
+  <h2 style="color: #4A8AC9;">Deep Ocean <span style="opacity:0.4">#0B5394</span></h2>
+  <div class="desc">Maia's direction. True ocean blue. Natural depth, slightly cyan.</div>
+</div>
+
+<div class="ocean">
+  <section class="section wh">
+    <div class="wordmark">Agteria</div>
+    <h1>Building biological superintelligence.</h1>
+  </section>
+  <section class="section bl">
+    <div class="wordmark">Agteria</div>
+    <h1>Building biological superintelligence.</h1>
+  </section>
+  <section class="section bk">
+    <div class="number">10<span class="y">x</span></div>
+    <div class="unit">Faster feedback loop than pharma.</div>
+  </section>
+  <section class="section bl">
+    <h2>First to close the loop.</h2>
+    <div class="proof-row">
+      <div class="proof-cell"><div class="proof-num">4</div><div class="proof-label">Active programs</div></div>
+      <div class="proof-cell"><div class="proof-num">83M</div><div class="proof-label">NPV (EUR)</div></div>
+      <div class="proof-cell"><div class="proof-num">10x</div><div class="proof-label">Faster than pharma</div></div>
+    </div>
+  </section>
+</div>
+
+<section class="verdict">
+  <h3>Deep Ocean</h3>
+  <div class="verdict-grid">
+    <div class="verdict-col">
+      <h4>What works</h4>
+      <ul>
+        <li>Natural, not synthetic. Scandi clean.</li>
+        <li>Trustworthy. You'd hand this company your data.</li>
+        <li>Quiet confidence. Doesn't try too hard.</li>
+        <li>Good instinct. Right family of blue.</li>
+      </ul>
+    </div>
+    <div class="verdict-col">
+      <h4>What's missing</h4>
+      <ul>
+        <li>Too calm for "biological superintelligence"</li>
+        <li>Cyan lean reads "responsible" not "bold"</li>
+        <li>The claim says Manhattan Project. The color says research institute.</li>
+        <li>No energy. No forward motion.</li>
+        <li>You trust it, but you don't feel the ambition.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="persona">
+    <h4>If this color walked into a room</h4>
+    <p>Sits down, listens carefully, takes notes. You'd hire them. But you wouldn't follow them into something impossible.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TRANSITION                               -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Three directions</div>
+  <h2>Same Scandi trust.<br>More conviction.</h2>
+  <div class="desc">We keep the restraint, the clean bones, the trust. We push toward pure blue, add saturation, lose the cyan. The color now matches the boldness of claiming to be the first company in the world to close the loop.</div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- A — SPARK #1A60C4                        -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Option A</div>
+  <h2 style="color: #5A8DE0;">Spark <span style="opacity:0.4">#1A60C4</span></h2>
+  <div class="desc">The energetic one. Pure blue, no cyan. Forward motion. Says something bold and has the data ready before you ask.</div>
+</div>
+
+<div class="spark">
+  <section class="section wh">
+    <div class="wordmark">Agteria</div>
+    <h1>Building biological superintelligence.</h1>
+  </section>
+  <section class="section bl">
+    <div class="wordmark">Agteria</div>
+    <h1>The first company to close the loop.</h1>
+  </section>
+  <section class="section bk">
+    <div class="number">10<span class="y">x</span></div>
+    <div class="unit">Faster feedback loop than pharma.</div>
+  </section>
+  <section class="section bl">
+    <h2>We back it up.</h2>
+    <div class="proof-row">
+      <div class="proof-cell"><div class="proof-num">4</div><div class="proof-label">Active programs</div></div>
+      <div class="proof-cell"><div class="proof-num">83M</div><div class="proof-label">NPV (EUR)</div></div>
+      <div class="proof-cell"><div class="proof-num">10x</div><div class="proof-label">Faster than pharma</div></div>
+    </div>
+  </section>
+  <section class="section bk">
+    <h2>Predict. Measure. <span class="accent">Compound.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><p>Predict what a molecule will do in a living system.</p></div>
+      <div class="step"><div class="n">02</div><p>Measure the result. Every experiment sharpens the model.</p></div>
+      <div class="step"><div class="n">03</div><p>Feed the delta back. The loop compounds. Biology becomes computable.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="verdict">
+  <h3>Spark</h3>
+  <div class="verdict-grid">
+    <div class="verdict-col">
+      <h4>What it brings</h4>
+      <ul>
+        <li>Energy. This blue moves forward.</li>
+        <li>Pure blue. No cyan, no grey, no hedge.</li>
+        <li>Matches the scale of "biological superintelligence"</li>
+        <li>Still clean. Still Scandinavian. Just alive.</li>
+        <li>Bold enough for the claim, grounded enough for the science</li>
+      </ul>
+    </div>
+    <div class="verdict-col">
+      <h4>Trade-off</h4>
+      <ul>
+        <li>The brightest of the three. Most energy, least weight.</li>
+        <li>If you want the blue to feel like a room you sink into, this one vibrates slightly more than it settles.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="persona">
+    <h4>If this color walked into a room</h4>
+    <p>Walks in with a smile, shakes your hand, says "we're building biological superintelligence" before sitting down. You believe them immediately. Energy is infectious. The room leans in.</p>
+  </div>
+</section>
+
+<section class="palette-card">
+  <div class="swatches">
+    <div class="sw" style="background:#1A60C4; color:#fff"><div class="nm">Spark</div><div class="hx">#1A60C4</div></div>
+    <div class="sw" style="background:#0E0E0C; color:#fff"><div class="nm">Ink</div><div class="hx">#0E0E0C</div></div>
+    <div class="sw border" style="background:#FAFAF6; color:#0E0E0C"><div class="nm">White</div><div class="hx">#FAFAF6</div></div>
+    <div class="sw border" style="background:#F5F0D0; color:#0E0E0C"><div class="nm">Signal</div><div class="hx">#F5F0D0</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- B — GROUNDED SPARK #1B5DBF              -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Option B</div>
+  <h2 style="color: #5488E0;">Grounded Spark <span style="opacity:0.4">#1B5DBF</span></h2>
+  <div class="desc">Same energy, one shade deeper. Confidence that comes from having done the work. The one that feels like it's been building for three years and is ready to show you.</div>
+</div>
+
+<div class="grounded">
+  <section class="section wh">
+    <div class="wordmark">Agteria</div>
+    <h1>Building biological superintelligence.</h1>
+  </section>
+  <section class="section bl">
+    <div class="wordmark">Agteria</div>
+    <h1>The first company to close the loop.</h1>
+  </section>
+  <section class="section bk">
+    <div class="number">10<span class="y">x</span></div>
+    <div class="unit">Faster feedback loop than pharma.</div>
+  </section>
+  <section class="section bl">
+    <h2>We back it up.</h2>
+    <div class="proof-row">
+      <div class="proof-cell"><div class="proof-num">4</div><div class="proof-label">Active programs</div></div>
+      <div class="proof-cell"><div class="proof-num">83M</div><div class="proof-label">NPV (EUR)</div></div>
+      <div class="proof-cell"><div class="proof-num">10x</div><div class="proof-label">Faster than pharma</div></div>
+    </div>
+  </section>
+  <section class="section bk">
+    <h2>Predict. Measure. <span class="accent">Compound.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><p>Predict what a molecule will do in a living system.</p></div>
+      <div class="step"><div class="n">02</div><p>Measure the result. Every experiment sharpens the model.</p></div>
+      <div class="step"><div class="n">03</div><p>Feed the delta back. The loop compounds. Biology becomes computable.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="verdict">
+  <h3>Grounded Spark</h3>
+  <div class="verdict-grid">
+    <div class="verdict-col">
+      <h4>What it brings</h4>
+      <ul>
+        <li>Confidence that's been earned, not performed</li>
+        <li>One shade deeper. More gravity. Same pulse.</li>
+        <li>The blue you'd choose for a 20-year company</li>
+        <li>Scandi trust + bold claim land together naturally</li>
+        <li>Works hardest as a full room. You want to stay in it.</li>
+      </ul>
+    </div>
+    <div class="verdict-col">
+      <h4>Trade-off</h4>
+      <ul>
+        <li>Slightly less immediate energy than Spark</li>
+        <li>On white, the claim is bold but not electric. The power shows when the blue fills the screen.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="persona">
+    <h4>If this color walked into a room</h4>
+    <p>Arrives calm, doesn't rush to speak. When they do, it's "we're becoming the first company in the world to close the loop." No qualifier. No hedge. The room goes quiet because the confidence is real. You realize they've already built half of it.</p>
+  </div>
+</section>
+
+<section class="palette-card">
+  <div class="swatches">
+    <div class="sw" style="background:#1B5DBF; color:#fff"><div class="nm">Grounded</div><div class="hx">#1B5DBF</div></div>
+    <div class="sw" style="background:#0E0E0C; color:#fff"><div class="nm">Ink</div><div class="hx">#0E0E0C</div></div>
+    <div class="sw border" style="background:#FAFAF6; color:#0E0E0C"><div class="nm">White</div><div class="hx">#FAFAF6</div></div>
+    <div class="sw border" style="background:#F5F0D0; color:#0E0E0C"><div class="nm">Signal</div><div class="hx">#F5F0D0</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- C — OPEN SPARK #1E65CA                  -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Option C</div>
+  <h2 style="color: #5E92E5;">Open Spark <span style="opacity:0.4">#1E65CA</span></h2>
+  <div class="desc">The warmest. One shade brighter. Maximum approachability without losing the ambition. The one that makes people want to be part of it.</div>
+</div>
+
+<div class="open">
+  <section class="section wh">
+    <div class="wordmark">Agteria</div>
+    <h1>Building biological superintelligence.</h1>
+  </section>
+  <section class="section bl">
+    <div class="wordmark">Agteria</div>
+    <h1>The first company to close the loop.</h1>
+  </section>
+  <section class="section bk">
+    <div class="number">10<span class="y">x</span></div>
+    <div class="unit">Faster feedback loop than pharma.</div>
+  </section>
+  <section class="section bl">
+    <h2>We back it up.</h2>
+    <div class="proof-row">
+      <div class="proof-cell"><div class="proof-num">4</div><div class="proof-label">Active programs</div></div>
+      <div class="proof-cell"><div class="proof-num">83M</div><div class="proof-label">NPV (EUR)</div></div>
+      <div class="proof-cell"><div class="proof-num">10x</div><div class="proof-label">Faster than pharma</div></div>
+    </div>
+  </section>
+  <section class="section bk">
+    <h2>Predict. Measure. <span class="accent">Compound.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><p>Predict what a molecule will do in a living system.</p></div>
+      <div class="step"><div class="n">02</div><p>Measure the result. Every experiment sharpens the model.</p></div>
+      <div class="step"><div class="n">03</div><p>Feed the delta back. The loop compounds. Biology becomes computable.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="verdict">
+  <h3>Open Spark</h3>
+  <div class="verdict-grid">
+    <div class="verdict-col">
+      <h4>What it brings</h4>
+      <ul>
+        <li>The most open, most inviting of the three</li>
+        <li>Energetic and warm. People want to join.</li>
+        <li>Bold statement lands with a smile, not a fist</li>
+        <li>The blue that recruits. Partners, investors, team.</li>
+        <li>Still Scandinavian. Still minimal. Just brighter.</li>
+      </ul>
+    </div>
+    <div class="verdict-col">
+      <h4>Trade-off</h4>
+      <ul>
+        <li>The ceiling before consumer territory</li>
+        <li>Slightly less gravitas than Grounded. More warmth, less weight.</li>
+        <li>If you go any brighter from here, you're in Stripe/fintech.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="persona">
+    <h4>If this color walked into a room</h4>
+    <p>Walks in, lights up, everyone turns. Says "we're building biological superintelligence" and grins. Not because it's a joke, but because they love what they're doing and it shows. You want to work with this person. You want to be in the room where it happens.</p>
+  </div>
+</section>
+
+<section class="palette-card">
+  <div class="swatches">
+    <div class="sw" style="background:#1E65CA; color:#fff"><div class="nm">Open</div><div class="hx">#1E65CA</div></div>
+    <div class="sw" style="background:#0E0E0C; color:#fff"><div class="nm">Ink</div><div class="hx">#0E0E0C</div></div>
+    <div class="sw border" style="background:#FAFAF6; color:#0E0E0C"><div class="nm">White</div><div class="hx">#FAFAF6</div></div>
+    <div class="sw border" style="background:#F5F0D0; color:#0E0E0C"><div class="nm">Signal</div><div class="hx">#F5F0D0</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- CLOSE                                    -->
+<!-- ════════════════════════════════════════ -->
+
+<div class="title-card" style="min-height: 60vh;">
+  <div class="tag">Summary</div>
+  <h2>Deep Ocean is the instinct.<br>These three are the conviction.</h2>
+  <div class="desc">Scandinavian trust. Bold energy. The first company in the world to close the loop between prediction and measurement. The color should feel like that claim sounds.</div>
+</div>
+
+</body>
+</html>
